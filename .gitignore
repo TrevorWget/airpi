@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+config.toml
+/data/
+dist/
+*.egg-info/
