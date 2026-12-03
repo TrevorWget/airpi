@@ -1,0 +1,104 @@
+# AirPi configuration.
+# The web UI rewrites this file. Values here are what the monitor is using.
+
+# Name shown on the panel and in Home Assistant.
+[device]
+name = "AirPi"
+id = "desk"
+web_host = "0.0.0.0"
+web_port = 8741
+
+# 1.54" ST7789 on the Breakout Garden Mini SPI slot (cs 1 = BCM 7, dc 9, backlight 19). Rotation is applied by the panel driver; restart to change it.
+[display]
+rotation = 90
+# Daytime backlight, 0 to 1.
+brightness = 0.9
+spi_port = 0
+cs = 1
+dc = 9
+backlight_pin = 19
+spi_speed_hz = 40000000
+offset_left = 0
+offset_top = 0
+invert = true
+
+# SCD41 on I2C. Address 98 is 0x62. pressure_hpa 0 means compensate from altitude_m instead.
+[sensor]
+i2c_bus = 1
+address = 98
+interval_s = 5.0
+# Degrees C subtracted by the sensor. Positive if the Pi/LCD makes it read high.
+temperature_offset_c = 0.0
+altitude_m = 0
+# Ambient pressure override. 0 uses altitude.
+pressure_hpa = 0
+# Automatic self-calibration. Leave false unless the room regularly returns to outdoor air.
+asc_enabled = false
+
+# RGB Encoder Breakout, rotate only. Address 15 is 0x0F. One detent is one screen when counts_per_step is 1.
+[encoder]
+i2c_bus = 1
+address = 15
+counts_per_step = 1
+invert = false
+# Daytime encoder LED, 0 to 1.
+led_brightness = 0.45
+
+# Display unit. Readings are always stored in Celsius.
+[units]
+temperature = "F"
+
+# Good is below good_below_ppm. Moderate includes moderate_below_ppm. Above that is Poor.
+[bands]
+good_below_ppm = 800
+moderate_below_ppm = 1200
+
+# SQLite path. Raw rows older than raw_retention_days collapse into hourly rollups.
+[storage]
+path = "~/.local/share/airpi/readings.sqlite"
+raw_retention_days = 7
+rollup_retention_days = 365
+
+# Local time. Overnight ranges such as 22:00 to 07:00 are supported. Brightness eases across fade_minutes at each end.
+[night]
+enabled = false
+start = "22:00"
+end = "07:00"
+fade_minutes = 15
+# Backlight during full night, 0 (off) to 1.
+lcd_brightness = 0.06
+# Encoder LED during full night, 0 (off) to 1.
+led_brightness = 0.04
+
+# Home Assistant MQTT discovery. Leave enabled false until the broker is set.
+[mqtt]
+enabled = false
+host = "localhost"
+port = 1883
+username = ""
+password = ""
+topic_prefix = "airpi"
+discovery_prefix = "homeassistant"
+
+# High-CO2 notifications. Threshold is the level that fires; recovery waits until threshold minus hysteresis.
+[alerts]
+enabled = false
+threshold_ppm = 1200
+hysteresis_ppm = 100
+# Minimum seconds between high-CO2 alerts.
+cooldown_s = 900
+notify_recovery = true
+
+[alerts.discord]
+enabled = false
+webhook_url = ""
+
+[alerts.ntfy]
+enabled = false
+server = "https://ntfy.sh"
+topic = ""
+token = ""
+
+[alerts.webhook]
+enabled = false
+url = ""

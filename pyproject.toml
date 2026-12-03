@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airpi"
+version = "1.0.0"
+description = "Desk CO2 monitor for a Raspberry Pi Zero 2 W and Pimoroni Breakout Garden Mini"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "AirPi" }]
+keywords = ["co2", "raspberry-pi", "scd41", "pimoroni", "home-assistant"]
+dependencies = [
+  "pillow>=10.0",
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "paho-mqtt>=1.6",
+]
+
+[project.optional-dependencies]
+hardware = [
+  "smbus2>=0.4",
+  "pimoroni-ioexpander>=1.0.1",
+  "st7789>=1.0.1",
+]
+dev = [
+  "pytest>=8.0",
+  "httpx>=0.27",
+]
+
+[project.scripts]
+airpi = "airpi.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/airpi/airpi"
+
+[tool.setuptools.packages.find]
+include = ["airpi*"]
+
+[tool.setuptools.package-data]
+airpi = ["py.typed", "web/static/*", "web/templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+  "ignore:Using `httpx` with `starlette.testclient` is deprecated:DeprecationWarning",
+]

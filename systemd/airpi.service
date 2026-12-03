@@ -1,0 +1,21 @@
+[Unit]
+Description=AirPi desk CO2 monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+Group=__USER__
+SupplementaryGroups=i2c spi gpio
+WorkingDirectory=/var/lib/airpi
+Environment=PYTHONUNBUFFERED=1
+ExecStart=__VENV__/bin/airpi --config /etc/airpi/config.toml
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+MemoryMax=220M
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

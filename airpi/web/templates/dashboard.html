@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0e12">
+  <title>AirPi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%2334d399'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <span id="mark" class="mark unknown"></span>
+        <div>
+          <h1 id="device-name">AirPi</h1>
+          <p id="subtitle">Desk air</p>
+        </div>
+      </div>
+      <nav class="links">
+        <a class="current" href="/">Dashboard</a>
+        <a href="/settings">Settings</a>
+      </nav>
+    </header>
+
+    <p id="banner" class="banner" hidden></p>
+
+    <section class="grid" aria-label="Live readings">
+      <article class="card">
+        <p class="kicker">Carbon dioxide</p>
+        <p class="reading" id="co2">—<small>ppm</small></p>
+        <div id="status" class="pill unknown">Waiting</div>
+        <p class="sub" id="age">Warming up the SCD41. The first sample takes about 5 seconds.</p>
+      </article>
+      <article class="card">
+        <p class="kicker">Temperature</p>
+        <p class="reading" id="temp">—</p>
+        <p class="sub" id="temp-note">Stored in Celsius, shown in the unit you pick.</p>
+      </article>
+      <article class="card">
+        <p class="kicker">Humidity</p>
+        <p class="reading" id="humidity">—<small>%</small></p>
+        <p class="sub" id="hum-note">Relative humidity.</p>
+      </article>
+    </section>
+
+    <section class="card chart-card">
+      <div class="toolbar">
+        <div class="segment" id="metric" role="tablist" aria-label="Chart metric">
+          <button type="button" class="active" data-metric="co2">CO₂</button>
+          <button type="button" data-metric="temp">Temperature</button>
+          <button type="button" data-metric="humidity">Humidity</button>
+        </div>
+        <div class="segment" id="range" role="tablist" aria-label="Time range">
+          <button type="button" data-range="1h">1h</button>
+          <button type="button" data-range="6h">6h</button>
+          <button type="button" class="active" data-range="24h">24h</button>
+          <button type="button" data-range="7d">7d</button>
+        </div>
+      </div>
+      <canvas id="chart" width="960" height="280" aria-label="History chart"></canvas>
+      <div id="chart-empty" class="chart-empty" hidden>No readings in this range yet.</div>
+    </section>
+
+    <section class="split">
+      <article class="card">
+        <h2>Export</h2>
+        <p class="help">Download raw samples, plus hourly averages for anything older than the raw retention window.</p>
+        <form id="export" class="row">
+          <label class="field">From
+            <input id="from" type="datetime-local" required>
+          </label>
+          <label class="field">To
+            <input id="to" type="datetime-local" required>
+          </label>
+          <button class="primary" type="submit">Download CSV</button>
+        </form>
+        <p id="export-error" class="help"></p>
+      </article>
+      <article class="card panel-preview">
+        <h2>On the desk</h2>
+        <img id="panel" alt="The 240 by 240 panel" width="240" height="240" src="/frame.png">
+        <div id="dial" class="dial" hidden>
+          <button type="button" class="ghost" id="turn-back">Turn back</button>
+          <button type="button" class="ghost" id="turn-forward">Turn forward</button>
+        </div>
+        <p class="help" id="screen-label">Panel</p>
+      </article>
+    </section>
+
+    <footer class="note">Readings stay on this Pi. The page refreshes itself every few seconds.</footer>
+  </div>
+  <noscript><p class="banner">This page needs JavaScript to refresh the live readings.</p></noscript>
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>
