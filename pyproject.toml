@@ -33,7 +33,7 @@ dev = [
 airpi = "airpi.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/airpi/airpi"
+Homepage = "https://github.com/TrevorWget/airpi"
 
 [tool.setuptools.packages.find]
 include = ["airpi*"]
