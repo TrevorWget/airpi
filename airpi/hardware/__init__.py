@@ -19,6 +19,21 @@ def open_peripherals(config, simulate: bool):
         from airpi.hardware.display_st7789 import ST7789Display
         from airpi.hardware.encoder_rgb import RGBEncoder
         from airpi.hardware.scd41 import SCD41, Smbus2I2C
+
+        # st7789, smbus2, and ioexpander are imported inside these constructors.
+        sensor = SCD41(Smbus2I2C(config.sensor.i2c_bus), address=config.sensor.address)
+        display = ST7789Display(
+            port=config.display.spi_port,
+            cs=config.display.cs,
+            dc=config.display.dc,
+            backlight_pin=config.display.backlight_pin,
+            rotation=config.display.rotation,
+            spi_speed_hz=config.display.spi_speed_hz,
+            offset_left=config.display.offset_left,
+            offset_top=config.display.offset_top,
+            invert=config.display.invert,
+        )
+        encoder = RGBEncoder(bus=config.encoder.i2c_bus, address=config.encoder.address)
     except ImportError as exc:
         raise SystemExit(
             "Hardware libraries are not installed. On the Pi run the installer, "
@@ -26,18 +41,4 @@ def open_peripherals(config, simulate: bool):
             + exc.__class__.__name__
             + f" ({exc})"
         ) from exc
-
-    sensor = SCD41(Smbus2I2C(config.sensor.i2c_bus), address=config.sensor.address)
-    display = ST7789Display(
-        port=config.display.spi_port,
-        cs=config.display.cs,
-        dc=config.display.dc,
-        backlight_pin=config.display.backlight_pin,
-        rotation=config.display.rotation,
-        spi_speed_hz=config.display.spi_speed_hz,
-        offset_left=config.display.offset_left,
-        offset_top=config.display.offset_top,
-        invert=config.display.invert,
-    )
-    encoder = RGBEncoder(bus=config.encoder.i2c_bus, address=config.encoder.address)
     return sensor, display, encoder
