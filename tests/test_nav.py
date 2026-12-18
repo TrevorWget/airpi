@@ -1,5 +1,5 @@
 from airpi.bands import BAND_RGB, GOOD, MODERATE, POOR, Bands, led_rgb
-from airpi.nav import SCREEN_ORDER, Screen, Navigator
+from airpi.nav import SCREEN_ORDER, Navigator, Screen
 
 
 def test_detents_wrap_both_ways():

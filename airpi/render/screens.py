@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from PIL import Image, ImageDraw
 
-from airpi.bands import BAND_RGB, GOOD, MODERATE, UNKNOWN
+from airpi.bands import BAND_RGB, GOOD, MODERATE
 from airpi.nav import SCREEN_TITLES, Screen
 from airpi.render.model import FrameModel, SeriesPoint
 from airpi.render.theme import BG, CARD, DIM, LINE, MUTED, TEXT, font, mix
